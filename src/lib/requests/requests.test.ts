@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { ZodError } from "zod";
-import { createRequest, listRequests } from "./service";
+import {
+  createRequest,
+  listRequests,
+  listRequestsNewestFirst,
+} from "./service";
 import { requestSchema } from "./schema";
 
 const valid = {
@@ -104,5 +108,21 @@ describe("listRequests", () => {
     createRequest(valid);
 
     expect(globalThis.__workbotRequests).toHaveLength(1);
+  });
+});
+
+describe("request status placeholder", () => {
+  it("defaults status to open", () => {
+    expect(createRequest(valid).status).toBe("open");
+  });
+});
+
+describe("listRequestsNewestFirst", () => {
+  it("returns the most recently created request first", () => {
+    const first = createRequest({ ...valid, title: "First" });
+    const second = createRequest({ ...valid, title: "Second" });
+
+    expect(listRequestsNewestFirst()).toEqual([second, first]);
+    expect(listRequests()).toEqual([first, second]);
   });
 });
