@@ -1,10 +1,11 @@
 ---
 name: api-route
-description: Create a Next.js API route
-with Zod validation and tests.
+description: Create a Next.js API route with Zod validation and tests.
 ---
 
 Arguments: $ARGUMENTS
+
+First validate the route name. It must match ^[a-z0-9-]+$ (lowercase letters, digits, and hyphens only). If it does not match, stop and ask for a valid name. Do not create paths containing "/", "..", or other characters.
 
 Create an API route under:
 
