@@ -17,6 +17,14 @@ export function SiteHeader() {
         <ul className="flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
           <li>
             <Link
+              href="/requests"
+              className="transition-colors hover:text-foreground"
+            >
+              Requests
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/settings"
               className="transition-colors hover:text-foreground"
             >

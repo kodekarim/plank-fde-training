@@ -21,3 +21,8 @@ export function createRequest(input: RequestInput): StoredRequest {
 export function listRequests(): StoredRequest[] {
   return [...getRequestStore()];
 }
+
+/** Returns stored requests with the most recently filed first. */
+export function listRequestsNewestFirst(): StoredRequest[] {
+  return listRequests().reverse();
+}
