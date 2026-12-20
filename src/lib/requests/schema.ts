@@ -12,8 +12,10 @@ export const REQUEST_PRIORITIES = ["low", "medium", "high"] as const;
 export const requestSchema = z.object({
   title: z.string().trim().min(1, "Title is required"),
   details: z.string().trim().min(1, "Details are required"),
-  team: z.enum(REQUEST_TEAMS),
-  priority: z.enum(REQUEST_PRIORITIES).default("low"),
+  team: z.enum(REQUEST_TEAMS, { error: "Choose a team" }),
+  priority: z
+    .enum(REQUEST_PRIORITIES, { error: "Choose a priority" })
+    .default("low"),
 });
 
 /** Input shape accepted by `createRequest`; `priority` may be omitted. */
