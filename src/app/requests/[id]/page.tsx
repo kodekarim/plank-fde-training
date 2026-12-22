@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { RequestDetails } from "@/components/request-details";
+import { RequestStatusActions } from "@/components/request-status-actions";
 import { getRequest } from "@/lib/requests/service";
 
-// Looks the request up per request and returns a real 404 for unknown IDs,
-// so the page must block on the lookup instead of streaming a fallback.
+// The lookup depends on per-request data, so opt out of the instant-navigation
+// check. An unknown ID renders the 404 UI with `noindex`, but its HTTP status
+// is 200 because streamed responses always start with 200.
 export const instant = false;
 
 export default async function RequestDetailPage({
@@ -34,6 +36,13 @@ export default async function RequestDetailPage({
         {request.title}
       </h1>
       <RequestDetails request={request} />
+
+      <section className="mt-8">
+        <h2 className="text-sm font-medium">Change status</h2>
+        <div className="mt-3">
+          <RequestStatusActions request={request} />
+        </div>
+      </section>
     </main>
   );
 }

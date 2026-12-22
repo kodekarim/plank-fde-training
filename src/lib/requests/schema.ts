@@ -3,10 +3,11 @@ import { z } from "zod";
 export const REQUEST_TEAMS = ["operations", "finance", "support"] as const;
 export const REQUEST_PRIORITIES = ["low", "medium", "high"] as const;
 /**
- * Placeholder lifecycle values. No workflow sets these yet; every request is
- * `open` until a later ticket defines real status transitions.
+ * Lifecycle values. Any status may be set from any other status; the request
+ * detail page offers every status except the current one.
  */
 export const REQUEST_STATUSES = ["open", "in_progress", "done"] as const;
+export const requestStatusSchema = z.enum(REQUEST_STATUSES);
 
 /**
  * A piece of work an employee files for a team.
@@ -21,7 +22,7 @@ export const requestSchema = z.object({
   priority: z
     .enum(REQUEST_PRIORITIES, { error: "Choose a priority" })
     .default("low"),
-  status: z.enum(REQUEST_STATUSES).default("open"),
+  status: requestStatusSchema.default("open"),
 });
 
 /** Input shape accepted by `createRequest`; `priority` may be omitted. */
