@@ -9,7 +9,7 @@ import {
 } from "@/lib/requests/form-state";
 import { REQUEST_STATUSES } from "@/lib/requests/schema";
 import type { StoredRequest } from "@/lib/requests/store";
-import { label } from "@/components/requests-table";
+import { label } from "@/components/request-badges";
 
 export function RequestStatusActions({ request }: { request: StoredRequest }) {
   const [state, formAction, pending] = useActionState(
