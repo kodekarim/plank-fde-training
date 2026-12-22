@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { ZodError } from "zod";
 import {
   createRequest,
+  getRequest,
   listRequests,
   listRequestsNewestFirst,
 } from "./service";
@@ -124,5 +125,20 @@ describe("listRequestsNewestFirst", () => {
 
     expect(listRequestsNewestFirst()).toEqual([second, first]);
     expect(listRequests()).toEqual([first, second]);
+  });
+});
+
+describe("getRequest", () => {
+  it("returns the stored request with the given id", () => {
+    const first = createRequest({ ...valid, title: "First" });
+    createRequest({ ...valid, title: "Second" });
+
+    expect(getRequest(first.id)).toEqual(first);
+  });
+
+  it("returns undefined for an unknown id", () => {
+    createRequest(valid);
+
+    expect(getRequest("missing-id")).toBeUndefined();
   });
 });

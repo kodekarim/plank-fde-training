@@ -26,3 +26,8 @@ export function listRequests(): StoredRequest[] {
 export function listRequestsNewestFirst(): StoredRequest[] {
   return listRequests().reverse();
 }
+
+/** Returns the stored request with the given id, or `undefined` if none exists. */
+export function getRequest(id: string): StoredRequest | undefined {
+  return getRequestStore().find((request) => request.id === id);
+}
