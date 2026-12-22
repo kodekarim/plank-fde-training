@@ -25,6 +25,14 @@ export function SiteHeader() {
           </li>
           <li>
             <Link
+              href="/policies"
+              className="transition-colors hover:text-foreground"
+            >
+              Policies
+            </Link>
+          </li>
+          <li>
+            <Link
               href="/settings"
               className="transition-colors hover:text-foreground"
             >
