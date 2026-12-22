@@ -18,7 +18,9 @@ export const metadata: Metadata = {
     "WorkBot is an AI-powered productivity assistant that summarizes, plans, and automates your routine work.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
