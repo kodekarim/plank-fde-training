@@ -49,6 +49,15 @@ describe("RequestsTable", () => {
     expect(html).not.toContain("No requests yet.");
   });
 
+  it("links each request title to its detail page", () => {
+    const html = renderToStaticMarkup(
+      <RequestsTable requests={[{ ...base, id: "abc-123" }]} />,
+    );
+
+    expect(html).toContain('href="/requests/abc-123"');
+    expect(html).toContain(">Laptop replacement</a>");
+  });
+
   it("shows the placeholder open status for new requests", () => {
     const html = renderToStaticMarkup(<RequestsTable requests={[base]} />);
 

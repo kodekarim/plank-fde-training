@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { PriorityBadge, StatusBadge, label } from "@/components/request-badges";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
@@ -9,27 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatLabel as label } from "@/lib/utils";
 import type { StoredRequest } from "@/lib/requests/store";
-import type { Request } from "@/lib/requests/schema";
-
-const PRIORITY_VARIANT: Record<
-  Request["priority"],
-  "secondary" | "default" | "destructive"
-> = {
-  low: "secondary",
-  medium: "default",
-  high: "destructive",
-};
-
-const STATUS_VARIANT: Record<
-  Request["status"],
-  "outline" | "secondary" | "default"
-> = {
-  open: "outline",
-  in_progress: "secondary",
-  done: "default",
-};
 
 /**
  * Lists requests in the order given. When there are none, shows an empty
@@ -81,18 +61,19 @@ export function RequestsTable({
         {requests.map((request) => (
           <TableRow key={request.id}>
             <TableCell className="font-medium whitespace-normal">
-              {request.title}
+              <Link
+                href={`/requests/${request.id}`}
+                className="underline-offset-4 hover:underline"
+              >
+                {request.title}
+              </Link>
             </TableCell>
             <TableCell>{label(request.team)}</TableCell>
             <TableCell>
-              <Badge variant={PRIORITY_VARIANT[request.priority]}>
-                {label(request.priority)}
-              </Badge>
+              <PriorityBadge priority={request.priority} />
             </TableCell>
             <TableCell>
-              <Badge variant={STATUS_VARIANT[request.status]}>
-                {label(request.status)}
-              </Badge>
+              <StatusBadge status={request.status} />
             </TableCell>
             <TableCell>{request.createdAt.slice(0, 10)}</TableCell>
           </TableRow>

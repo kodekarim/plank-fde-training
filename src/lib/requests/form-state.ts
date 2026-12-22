@@ -18,3 +18,10 @@ export interface RequestFormState {
 export const initialRequestFormState: RequestFormState = {
   values: { title: "", details: "", team: "", priority: "low" },
 };
+
+/** Result of a status change. `error` is set when the change was rejected. */
+export interface RequestStatusState {
+  error?: string;
+}
+
+export const initialRequestStatusState: RequestStatusState = {};
