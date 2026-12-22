@@ -1,5 +1,5 @@
 import { getRequestStore, type StoredRequest } from "./store";
-import { requestSchema, type RequestInput } from "./schema";
+import { requestSchema, type Request, type RequestInput } from "./schema";
 
 /**
  * Validates and stores a new request. Trims strings and applies defaults.
@@ -30,4 +30,19 @@ export function listRequestsNewestFirst(): StoredRequest[] {
 /** Returns the stored request with the given id, or `undefined` if none exists. */
 export function getRequest(id: string): StoredRequest | undefined {
   return getRequestStore().find((request) => request.id === id);
+}
+
+/**
+ * Sets the status of a stored request and returns it, or `undefined` if no
+ * request has the given id. The status must already be validated.
+ */
+export function updateRequestStatus(
+  id: string,
+  status: Request["status"],
+): StoredRequest | undefined {
+  const request = getRequest(id);
+  if (request) {
+    request.status = status;
+  }
+  return request;
 }

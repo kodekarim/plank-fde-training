@@ -5,6 +5,7 @@ import {
   getRequest,
   listRequests,
   listRequestsNewestFirst,
+  updateRequestStatus,
 } from "./service";
 import { requestSchema } from "./schema";
 
@@ -112,9 +113,47 @@ describe("listRequests", () => {
   });
 });
 
-describe("request status placeholder", () => {
+describe("request status", () => {
   it("defaults status to open", () => {
     expect(createRequest(valid).status).toBe("open");
+  });
+
+  it("rejects a status outside the schema", () => {
+    expect(() =>
+      createRequest({ ...valid, status: "closed" as unknown as "open" }),
+    ).toThrow(ZodError);
+  });
+});
+
+describe("getRequest", () => {
+  it("returns the stored request with the given id", () => {
+    const created = createRequest(valid);
+
+    expect(getRequest(created.id)).toEqual(created);
+  });
+
+  it("returns undefined for an unknown id", () => {
+    createRequest(valid);
+
+    expect(getRequest("missing")).toBeUndefined();
+  });
+});
+
+describe("updateRequestStatus", () => {
+  it("sets the status of the stored request and returns it", () => {
+    const created = createRequest(valid);
+
+    const updated = updateRequestStatus(created.id, "in_progress");
+
+    expect(updated?.status).toBe("in_progress");
+    expect(getRequest(created.id)?.status).toBe("in_progress");
+  });
+
+  it("returns undefined and changes nothing for an unknown id", () => {
+    const created = createRequest(valid);
+
+    expect(updateRequestStatus("missing", "done")).toBeUndefined();
+    expect(getRequest(created.id)?.status).toBe("open");
   });
 });
 
