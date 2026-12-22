@@ -12,7 +12,7 @@ import {
 import type { StoredRequest } from "@/lib/requests/store";
 import type { Request } from "@/lib/requests/schema";
 
-const PRIORITY_VARIANT: Record<
+export const PRIORITY_VARIANT: Record<
   Request["priority"],
   "secondary" | "default" | "destructive"
 > = {
@@ -21,13 +21,16 @@ const PRIORITY_VARIANT: Record<
   high: "destructive",
 };
 
-const STATUS_VARIANT: Record<Request["status"], "outline" | "secondary" | "default"> = {
+export const STATUS_VARIANT: Record<
+  Request["status"],
+  "outline" | "secondary" | "default"
+> = {
   open: "outline",
   in_progress: "secondary",
   done: "default",
 };
 
-function label(value: string): string {
+export function label(value: string): string {
   return value.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
 }
 
@@ -62,7 +65,12 @@ export function RequestsTable({ requests }: { requests: StoredRequest[] }) {
         {requests.map((request) => (
           <TableRow key={request.id}>
             <TableCell className="font-medium whitespace-normal">
-              {request.title}
+              <Link
+                href={`/requests/${request.id}`}
+                className="underline-offset-4 hover:underline"
+              >
+                {request.title}
+              </Link>
             </TableCell>
             <TableCell>{label(request.team)}</TableCell>
             <TableCell>
