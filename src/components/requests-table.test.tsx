@@ -22,6 +22,14 @@ describe("RequestsTable", () => {
     expect(html).not.toContain("<table");
   });
 
+  it("explains an empty filtered result and links to clear filters", () => {
+    const html = renderToStaticMarkup(<RequestsTable requests={[]} filtered />);
+
+    expect(html).toContain("No requests match these filters.");
+    expect(html).toContain('href="/requests"');
+    expect(html).not.toContain("No requests yet.");
+  });
+
   it("renders a row per request in the order given, with badges", () => {
     const html = renderToStaticMarkup(
       <RequestsTable

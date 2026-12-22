@@ -12,12 +12,31 @@ import {
 import type { StoredRequest } from "@/lib/requests/store";
 
 /**
- * Lists requests in the order given. Renders an empty state with a link to
- * the intake form when there are none.
+ * Lists requests in the order given. When there are none, shows an empty
+ * state: a link to the intake form, or a link to clear filters when `filtered`
+ * is set.
  */
-export function RequestsTable({ requests }: { requests: StoredRequest[] }) {
+export function RequestsTable({
+  requests,
+  filtered = false,
+}: {
+  requests: StoredRequest[];
+  filtered?: boolean;
+}) {
   if (requests.length === 0) {
-    return (
+    return filtered ? (
+      <div className="mt-8 grid justify-items-start gap-4 rounded-lg border border-dashed p-8">
+        <p className="text-sm text-muted-foreground">
+          No requests match these filters.
+        </p>
+        <Link
+          href="/requests"
+          className={buttonVariants({ variant: "outline" })}
+        >
+          Clear filters
+        </Link>
+      </div>
+    ) : (
       <div className="mt-8 grid justify-items-start gap-4 rounded-lg border border-dashed p-8">
         <p className="text-sm text-muted-foreground">No requests yet.</p>
         <Link href="/requests/new" className={buttonVariants()}>

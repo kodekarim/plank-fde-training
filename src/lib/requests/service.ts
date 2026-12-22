@@ -1,4 +1,5 @@
 import { getRequestStore, type StoredRequest } from "./store";
+import { filterRequests, type RequestFilters } from "./filters";
 import { requestSchema, type Request, type RequestInput } from "./schema";
 
 /**
@@ -22,9 +23,14 @@ export function listRequests(): StoredRequest[] {
   return [...getRequestStore()];
 }
 
-/** Returns stored requests with the most recently filed first. */
-export function listRequestsNewestFirst(): StoredRequest[] {
-  return listRequests().reverse();
+/**
+ * Returns stored requests with the most recently filed first, limited to the
+ * given filters. With no filters, returns every request.
+ */
+export function listRequestsNewestFirst(
+  filters: RequestFilters = {},
+): StoredRequest[] {
+  return filterRequests(listRequests(), filters).reverse();
 }
 
 /** Returns the stored request with the given id, or `undefined` if none exists. */
