@@ -153,6 +153,17 @@ describe("policy files on disk", () => {
     expect(policies[0]).not.toHaveProperty("body");
   });
 
+  it("listPolicies ignores Markdown files that are not policy slugs", async () => {
+    await writeFile(path.join(directory, "remote-work.md"), validSource);
+    await writeFile(
+      path.join(directory, "CLAUDE.md"),
+      "# Policy Instructions\n",
+    );
+
+    const policies = await listPolicies(directory);
+    expect(policies.map((policy) => policy.slug)).toEqual(["remote-work"]);
+  });
+
   it("listPolicies fails when any file is invalid", async () => {
     await writeFile(path.join(directory, "remote-work.md"), "no front matter");
 

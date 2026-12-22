@@ -54,7 +54,14 @@ export async function listPolicies(
 ): Promise<PolicySummary[]> {
   "use cache";
   const entries = await readdir(/*turbopackIgnore: true*/ directory);
-  const files = entries.filter((name) => name.endsWith(POLICY_EXTENSION));
+  const files = entries.filter((name) => {
+    if (!name.endsWith(POLICY_EXTENSION)) {
+      return false;
+    }
+
+    // Folder docs such as CLAUDE.md live beside the policies and are not policies.
+    return isValidPolicySlug(name.slice(0, -POLICY_EXTENSION.length));
+  });
 
   const policies = await Promise.all(
     files.map(async (name) => {
