@@ -16,6 +16,13 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+## Folder-level instructions
+
+When working in these folders, follow the local `CLAUDE.md`. Each of those files stays under 10 lines.
+
+- `content/policies/` — [`content/policies/CLAUDE.md`](content/policies/CLAUDE.md)
+- `src/app/api/` — [`src/app/api/CLAUDE.md`](src/app/api/CLAUDE.md)
+
 ## Custom agents and skills
 
 Skills live in `.claude/skills/<name>/SKILL.md`. Reviewer subagents live in `.claude/agents/`. The formatting hook is in `.claude/settings.json`.
