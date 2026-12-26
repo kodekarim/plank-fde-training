@@ -4,7 +4,7 @@ import { after, connection } from "next/server";
 import { VISITOR_COOKIE } from "@/lib/visitor-cookie";
 
 const POSTHOG_CAPTURE_PATH = "/capture/";
-const DEFAULT_POSTHOG_HOST = "https://us.i.posthog.com";
+const DEFAULT_POSTHOG_INGEST_HOST = "https://us.i.posthog.com";
 
 const ALLOWED_PROPERTY_KEYS = new Set([
   "requestId",
@@ -20,8 +20,10 @@ export type AnalyticsProperties = {
   priority?: string;
 };
 
-function posthogHost(): string {
-  return process.env.POSTHOG_HOST || DEFAULT_POSTHOG_HOST;
+function posthogIngestHost(): string {
+  // POSTHOG_HOST is the project API host used by the MCP server
+  // (https://us.posthog.com). Capture must go to the ingestion host.
+  return process.env.POSTHOG_INGEST_HOST || DEFAULT_POSTHOG_INGEST_HOST;
 }
 
 function sanitizeProperties(
@@ -45,7 +47,7 @@ async function sendCapture(
   properties: Record<string, string>,
 ): Promise<void> {
   try {
-    await fetch(`${posthogHost()}${POSTHOG_CAPTURE_PATH}`, {
+    await fetch(`${posthogIngestHost()}${POSTHOG_CAPTURE_PATH}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

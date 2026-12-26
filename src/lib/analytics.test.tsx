@@ -29,6 +29,7 @@ vi.mock("next/headers", () => ({
 }));
 
 const ORIGINAL_KEY = process.env.POSTHOG_KEY;
+const ORIGINAL_HOST = process.env.POSTHOG_HOST;
 const fetchMock = vi.fn();
 
 async function flushAfter(): Promise<void> {
@@ -57,6 +58,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
   if (ORIGINAL_KEY === undefined) delete process.env.POSTHOG_KEY;
   else process.env.POSTHOG_KEY = ORIGINAL_KEY;
+  if (ORIGINAL_HOST === undefined) delete process.env.POSTHOG_HOST;
+  else process.env.POSTHOG_HOST = ORIGINAL_HOST;
 });
 
 describe("track", () => {
@@ -99,6 +102,16 @@ describe("track", () => {
     expect(body.properties.team).toBe("operations");
     expect(body.properties.title).toBeUndefined();
     expect(body.properties.details).toBeUndefined();
+  });
+
+  it("captures on the ingestion host even when POSTHOG_HOST is the API host", async () => {
+    process.env.POSTHOG_HOST = "https://us.posthog.com";
+
+    await track("request_form_viewed");
+    await flushAfter();
+
+    const [url] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("https://us.i.posthog.com/capture/");
   });
 
   it("drops personal or unknown properties", async () => {
