@@ -8,6 +8,8 @@ export default defineConfig({
     // Every test uses the in-memory database, whatever DATABASE_URL is set to locally.
     env: {
       DATABASE_URL: "memory://",
+      // Keep unit tests from sending analytics, even if .env.local has a key.
+      POSTHOG_KEY: "",
     },
   },
 });

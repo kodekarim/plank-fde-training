@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import type { RequestStatusState } from "@/lib/request-form-state";
 import { requestStatusSchema } from "@/lib/request-model";
+import { track } from "@/lib/analytics";
 import { updateRequest } from "@/lib/requests";
 
 /**
@@ -27,6 +28,11 @@ export async function changeRequestStatus(
     return { error: "This request no longer exists" };
   }
 
+  await track("request_status_changed", {
+    requestId: updated.id,
+    team: updated.team,
+    status: updated.status,
+  });
   refresh();
   return {};
 }
