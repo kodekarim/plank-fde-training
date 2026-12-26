@@ -9,12 +9,13 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   initialRequestFormState,
   type RequestFormState,
-} from "@/lib/requests/form-state";
-import { REQUEST_PRIORITIES, REQUEST_TEAMS } from "@/lib/requests/schema";
-
-function label(value: string): string {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
+} from "@/lib/request-form-state";
+import {
+  REQUEST_PRIORITIES,
+  REQUEST_PRIORITY_LABELS,
+  REQUEST_TEAM_LABELS,
+  REQUEST_TEAMS,
+} from "@/lib/request-model";
 
 export function RequestForm() {
   const [state, formAction, pending] = useActionState(
@@ -79,7 +80,7 @@ export function RequestFormFields({
           </option>
           {REQUEST_TEAMS.map((team) => (
             <option key={team} value={team}>
-              {label(team)}
+              {REQUEST_TEAM_LABELS[team]}
             </option>
           ))}
         </NativeSelect>
@@ -95,7 +96,7 @@ export function RequestFormFields({
         >
           {REQUEST_PRIORITIES.map((priority) => (
             <option key={priority} value={priority}>
-              {label(priority)}
+              {REQUEST_PRIORITY_LABELS[priority]}
             </option>
           ))}
         </NativeSelect>

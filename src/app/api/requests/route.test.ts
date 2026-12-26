@@ -9,6 +9,7 @@ import {
   listRequestsResponseSchema,
   requestResponseSchema,
 } from "./types";
+import { resetRequests } from "@/test/database";
 
 const URL = "http://localhost/api/requests";
 
@@ -27,8 +28,8 @@ const valid = {
   priority: "high",
 };
 
-beforeEach(() => {
-  globalThis.__workbotRequests = [];
+beforeEach(async () => {
+  await resetRequests();
 });
 
 describe("GET /api/requests", () => {
@@ -44,9 +45,7 @@ describe("GET /api/requests", () => {
     await POST(postJson({ ...valid, title: "First" }));
     await POST(postJson({ ...valid, title: "Second" }));
 
-    const body = listRequestsResponseSchema.parse(
-      await (await GET()).json(),
-    );
+    const body = listRequestsResponseSchema.parse(await (await GET()).json());
     expect(body.requests.map((r) => r.title)).toEqual(["Second", "First"]);
   });
 });
@@ -77,9 +76,7 @@ describe("POST /api/requests", () => {
   it("makes the created request visible to GET", async () => {
     await POST(postJson(valid));
 
-    const body = listRequestsResponseSchema.parse(
-      await (await GET()).json(),
-    );
+    const body = listRequestsResponseSchema.parse(await (await GET()).json());
     expect(body.requests).toHaveLength(1);
     expect(body.requests[0].title).toBe("Laptop replacement");
   });
@@ -101,9 +98,7 @@ describe("POST /api/requests", () => {
     const body = errorResponseSchema.parse(await response.json());
     expect(body.error).toBe("Invalid request");
     expect(body.issues?.fieldErrors.title).toEqual(["Title is required"]);
-    expect(body.issues?.fieldErrors.details).toEqual([
-      "Details are required",
-    ]);
+    expect(body.issues?.fieldErrors.details).toEqual(["Details are required"]);
     expect(body.issues?.fieldErrors.team).toEqual(["Choose a team"]);
   });
 
@@ -132,9 +127,7 @@ describe("POST /api/requests", () => {
   it("stores nothing when the request is invalid", async () => {
     await POST(postJson({ title: "" }));
 
-    const body = listRequestsResponseSchema.parse(
-      await (await GET()).json(),
-    );
+    const body = listRequestsResponseSchema.parse(await (await GET()).json());
     expect(body.requests).toEqual([]);
   });
 });

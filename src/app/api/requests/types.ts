@@ -4,7 +4,7 @@ import {
   REQUEST_STATUSES,
   REQUEST_TEAMS,
   requestSchema,
-} from "@/lib/requests/schema";
+} from "@/lib/request-model";
 
 /**
  * Body accepted by `POST /api/requests`. Same fields as the intake form.

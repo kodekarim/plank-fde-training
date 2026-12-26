@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RequestForm } from "@/components/request-form";
+import { Track } from "@/lib/analytics";
 
 export default function NewRequestPage() {
   return (
@@ -16,6 +17,7 @@ export default function NewRequestPage() {
       <p className="mt-2 mb-8 text-sm text-muted-foreground">
         Describe the work you need and choose the team that should handle it.
       </p>
+      <Track />
       <RequestForm />
     </main>
   );

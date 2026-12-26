@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import {
   initialRequestStatusState,
   type RequestStatusState,
-} from "@/lib/requests/form-state";
-import { REQUEST_STATUSES } from "@/lib/requests/schema";
-import type { StoredRequest } from "@/lib/requests/store";
-import { label } from "@/components/request-badges";
+} from "@/lib/request-form-state";
+import {
+  REQUEST_STATUSES,
+  REQUEST_STATUS_LABELS,
+  type StoredRequest,
+} from "@/lib/request-model";
 
 export function RequestStatusActions({ request }: { request: StoredRequest }) {
   const [state, formAction, pending] = useActionState(
@@ -64,7 +66,7 @@ export function RequestStatusActionsFields({
             variant="outline"
             disabled={pending}
           >
-            Mark as {label(status).toLowerCase()}
+            Mark as {REQUEST_STATUS_LABELS[status].toLowerCase()}
           </Button>
         ))}
       </div>

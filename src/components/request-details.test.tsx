@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { StoredRequest } from "@/lib/requests/store";
+import type { StoredRequest } from "@/lib/request-model";
 import { RequestDetails } from "./request-details";
 
 const request: StoredRequest = {

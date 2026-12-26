@@ -7,8 +7,8 @@ import {
   hasRequestFilters,
   parseRequestFilters,
   type SearchParams,
-} from "@/lib/requests/filters";
-import { listRequestsNewestFirst } from "@/lib/requests/service";
+} from "@/lib/request-filters";
+import { listRequests } from "@/lib/requests";
 
 export default function RequestsPage({
   searchParams,
@@ -52,7 +52,7 @@ async function RequestList({
     <>
       <RequestFilters filters={filters} />
       <RequestsTable
-        requests={listRequestsNewestFirst(filters)}
+        requests={await listRequests(filters)}
         filtered={hasRequestFilters(filters)}
       />
     </>

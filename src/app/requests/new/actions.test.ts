@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { initialRequestFormState } from "@/lib/requests/form-state";
-import { listRequests } from "@/lib/requests/service";
+import { initialRequestFormState } from "@/lib/request-form-state";
+import { listRequests } from "@/lib/requests";
 import { submitRequest } from "./actions";
+import { resetRequests } from "@/test/database";
 
 function formDataFrom(fields: Record<string, string>): FormData {
   const formData = new FormData();
@@ -18,8 +19,8 @@ const validFields = {
   priority: "high",
 };
 
-beforeEach(() => {
-  globalThis.__workbotRequests = [];
+beforeEach(async () => {
+  await resetRequests();
 });
 
 describe("submitRequest", () => {
@@ -34,7 +35,7 @@ describe("submitRequest", () => {
     expect(state.errors?.team).toEqual(["Choose a team"]);
     expect(state.errors?.priority).toBeUndefined();
     expect(state.values.title).toBe("   ");
-    expect(listRequests()).toHaveLength(0);
+    expect(await listRequests()).toHaveLength(0);
   });
 
   it("returns an error for an unknown team", async () => {
@@ -53,8 +54,8 @@ describe("submitRequest", () => {
       digest: expect.stringContaining("NEXT_REDIRECT"),
     });
 
-    const [stored] = listRequests();
-    expect(listRequests()).toHaveLength(1);
+    const [stored] = await listRequests();
+    expect(await listRequests()).toHaveLength(1);
     expect(stored.title).toBe("Laptop replacement");
     expect(stored.details).toBe("My laptop fan is failing.");
     expect(stored.team).toBe("operations");
@@ -71,6 +72,6 @@ describe("submitRequest", () => {
       digest: expect.stringContaining("NEXT_REDIRECT"),
     });
 
-    expect(listRequests()[0].priority).toBe("low");
+    expect((await listRequests())[0].priority).toBe("low");
   });
 });

@@ -1,13 +1,33 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { REQUEST_STATUSES, REQUEST_TEAMS } from "@/lib/requests/schema";
-import type { RequestFilters } from "@/lib/requests/filters";
-import { cn, formatLabel } from "@/lib/utils";
+import {
+  REQUEST_STATUSES,
+  REQUEST_STATUS_LABELS,
+  REQUEST_TEAM_LABELS,
+  REQUEST_TEAMS,
+} from "@/lib/request-model";
+import type { RequestFilters } from "@/lib/request-filters";
+import { cn } from "@/lib/utils";
 
-const FILTER_GROUPS = [
-  { key: "team", label: "Team", options: REQUEST_TEAMS },
-  { key: "status", label: "Status", options: REQUEST_STATUSES },
-] as const;
+const FILTER_GROUPS: {
+  key: "team" | "status";
+  label: string;
+  options: readonly string[];
+  labels: Record<string, string>;
+}[] = [
+  {
+    key: "team",
+    label: "Team",
+    options: REQUEST_TEAMS,
+    labels: REQUEST_TEAM_LABELS,
+  },
+  {
+    key: "status",
+    label: "Status",
+    options: REQUEST_STATUSES,
+    labels: REQUEST_STATUS_LABELS,
+  },
+];
 
 /**
  * Builds the `/requests` URL for the given filters. Unset filters are left out
@@ -48,7 +68,7 @@ export function RequestFilters({ filters }: { filters: RequestFilters }) {
                 href={buildRequestsHref({ ...filters, [group.key]: option })}
                 active={current === option}
               >
-                {formatLabel(option)}
+                {group.labels[option]}
               </FilterLink>
             ))}
           </div>
