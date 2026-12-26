@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { initialRequestStatusState } from "@/lib/requests/form-state";
+import { initialRequestStatusState } from "@/lib/request-form-state";
 import { RequestStatusActionsFields } from "./request-status-actions";
 
 const noop = () => {};

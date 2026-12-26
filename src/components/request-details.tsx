@@ -3,7 +3,7 @@ import {
   StatusBadge,
   TeamBadge,
 } from "@/components/request-badges";
-import type { StoredRequest } from "@/lib/requests/store";
+import type { StoredRequest } from "@/lib/request-model";
 
 /** Shows every field of one request, with badges for team, priority and status. */
 export function RequestDetails({ request }: { request: StoredRequest }) {

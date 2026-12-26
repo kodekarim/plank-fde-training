@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { REQUEST_STATUSES, REQUEST_TEAMS } from "./schema";
-import type { StoredRequest } from "./store";
+import { REQUEST_STATUSES, REQUEST_TEAMS } from "./request-model";
 
 /**
  * Filters for the requests list, read from the URL query string.
@@ -25,18 +24,6 @@ export function parseRequestFilters(
 ): RequestFilters {
   const result = requestFiltersSchema.safeParse(searchParams);
   return result.success ? result.data : {};
-}
-
-/** Returns the requests that match every filter that is set. */
-export function filterRequests(
-  requests: StoredRequest[],
-  filters: RequestFilters,
-): StoredRequest[] {
-  return requests.filter(
-    (request) =>
-      (filters.team === undefined || request.team === filters.team) &&
-      (filters.status === undefined || request.status === filters.status),
-  );
 }
 
 /** True when at least one filter is set. */

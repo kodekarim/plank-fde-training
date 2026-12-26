@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { RequestDetails } from "@/components/request-details";
 import { RequestStatusActions } from "@/components/request-status-actions";
-import { getRequest } from "@/lib/requests/service";
+import { getRequest } from "@/lib/requests";
 
 // The lookup depends on per-request data, so opt out of the instant-navigation
 // check. An unknown ID renders the 404 UI with `noindex`, but its HTTP status
@@ -19,7 +19,7 @@ export default async function RequestDetailPage({
   // Read the in-memory store per request instead of prerendering it at build.
   await connection();
 
-  const request = getRequest(id);
+  const request = await getRequest(id);
   if (!request) {
     notFound();
   }

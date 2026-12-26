@@ -1,5 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-import type { Request } from "@/lib/requests/schema";
+import {
+  REQUEST_PRIORITY_LABELS,
+  REQUEST_STATUS_LABELS,
+  REQUEST_TEAM_LABELS,
+  type Request,
+} from "@/lib/request-model";
 
 const PRIORITY_VARIANT: Record<
   Request["priority"],
@@ -19,19 +24,22 @@ const STATUS_VARIANT: Record<
   done: "default",
 };
 
-/** Turns a snake_case enum value into a sentence-case label, e.g. `in_progress` → `In progress`. */
-export function label(value: string): string {
-  return value.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
-}
-
 export function TeamBadge({ team }: { team: Request["team"] }) {
-  return <Badge variant="outline">{label(team)}</Badge>;
+  return <Badge variant="outline">{REQUEST_TEAM_LABELS[team]}</Badge>;
 }
 
 export function PriorityBadge({ priority }: { priority: Request["priority"] }) {
-  return <Badge variant={PRIORITY_VARIANT[priority]}>{label(priority)}</Badge>;
+  return (
+    <Badge variant={PRIORITY_VARIANT[priority]}>
+      {REQUEST_PRIORITY_LABELS[priority]}
+    </Badge>
+  );
 }
 
 export function StatusBadge({ status }: { status: Request["status"] }) {
-  return <Badge variant={STATUS_VARIANT[status]}>{label(status)}</Badge>;
+  return (
+    <Badge variant={STATUS_VARIANT[status]}>
+      {REQUEST_STATUS_LABELS[status]}
+    </Badge>
+  );
 }
