@@ -5,9 +5,10 @@ import { z } from "zod";
 import type {
   RequestFormState,
   RequestFormValues,
-} from "@/lib/requests/form-state";
-import { requestSchema } from "@/lib/requests/schema";
-import { createRequest } from "@/lib/requests/service";
+} from "@/lib/request-form-state";
+import { requestSchema } from "@/lib/request-model";
+import { track } from "@/lib/analytics";
+import { createRequest } from "@/lib/requests";
 
 function readField(formData: FormData, name: keyof RequestFormValues): string {
   const value = formData.get(name);
@@ -38,6 +39,10 @@ export async function submitRequest(
     return { values, errors: z.flattenError(result.error).fieldErrors };
   }
 
-  createRequest(result.data);
+  const created = await createRequest(result.data);
+  await track("request_submitted", {
+    requestId: created.id,
+    team: created.team,
+  });
   redirect("/requests");
 }

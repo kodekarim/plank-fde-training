@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { z } from "zod";
-import { createRequest, listRequestsNewestFirst } from "@/lib/requests/service";
+import { createRequest, listRequests } from "@/lib/requests";
 import {
   requestBodySchema,
   type ErrorResponse,
@@ -12,7 +12,7 @@ export async function GET() {
   // Read the in-memory store per request so responses are never prerendered.
   await connection();
   const body: ListRequestsResponse = {
-    requests: listRequestsNewestFirst(),
+    requests: await listRequests(),
   };
   return Response.json(body);
 }
@@ -35,6 +35,6 @@ export async function POST(request: Request) {
     return Response.json(body, { status: 400 });
   }
 
-  const created: RequestResponse = createRequest(parsed.data);
+  const created: RequestResponse = await createRequest(parsed.data);
   return Response.json(created, { status: 201 });
 }

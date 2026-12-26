@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PriorityBadge, StatusBadge, label } from "@/components/request-badges";
+import { PriorityBadge, StatusBadge } from "@/components/request-badges";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { StoredRequest } from "@/lib/requests/store";
+import { REQUEST_TEAM_LABELS, type StoredRequest } from "@/lib/request-model";
 
 /**
  * Lists requests in the order given. When there are none, shows an empty
@@ -68,7 +68,7 @@ export function RequestsTable({
                 {request.title}
               </Link>
             </TableCell>
-            <TableCell>{label(request.team)}</TableCell>
+            <TableCell>{REQUEST_TEAM_LABELS[request.team]}</TableCell>
             <TableCell>
               <PriorityBadge priority={request.priority} />
             </TableCell>

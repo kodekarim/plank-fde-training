@@ -1,9 +1,10 @@
 "use server";
 
 import { refresh } from "next/cache";
-import type { RequestStatusState } from "@/lib/requests/form-state";
-import { requestStatusSchema } from "@/lib/requests/schema";
-import { updateRequestStatus } from "@/lib/requests/service";
+import type { RequestStatusState } from "@/lib/request-form-state";
+import { requestStatusSchema } from "@/lib/request-model";
+import { track } from "@/lib/analytics";
+import { updateRequest } from "@/lib/requests";
 
 /**
  * Validates the requested status and applies it to the request named by the
@@ -20,14 +21,18 @@ export async function changeRequestStatus(
     return { error: "Choose a valid status" };
   }
 
-  const updated = updateRequestStatus(
-    typeof id === "string" ? id : "",
-    status.data,
-  );
+  const updated = await updateRequest(typeof id === "string" ? id : "", {
+    status: status.data,
+  });
   if (!updated) {
     return { error: "This request no longer exists" };
   }
 
+  await track("request_status_changed", {
+    requestId: updated.id,
+    team: updated.team,
+    status: updated.status,
+  });
   refresh();
   return {};
 }

@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { refresh } from "next/cache";
-import { initialRequestStatusState } from "@/lib/requests/form-state";
-import { createRequest, getRequest } from "@/lib/requests/service";
+import { initialRequestStatusState } from "@/lib/request-form-state";
+import { createRequest, getRequest } from "@/lib/requests";
 import { changeRequestStatus } from "./actions";
+import { resetRequests } from "@/test/database";
 
 vi.mock("next/cache", () => ({ refresh: vi.fn() }));
 
@@ -20,14 +21,14 @@ const valid = {
   team: "operations" as const,
 };
 
-beforeEach(() => {
-  globalThis.__workbotRequests = [];
+beforeEach(async () => {
+  await resetRequests();
   vi.mocked(refresh).mockClear();
 });
 
 describe("changeRequestStatus", () => {
   it("updates the status and refreshes the route", async () => {
-    const created = createRequest(valid);
+    const created = await createRequest(valid);
 
     const state = await changeRequestStatus(
       initialRequestStatusState,
@@ -35,12 +36,12 @@ describe("changeRequestStatus", () => {
     );
 
     expect(state).toEqual({});
-    expect(getRequest(created.id)?.status).toBe("done");
+    expect((await getRequest(created.id))?.status).toBe("done");
     expect(refresh).toHaveBeenCalledTimes(1);
   });
 
   it("rejects a status outside the schema and changes nothing", async () => {
-    const created = createRequest(valid);
+    const created = await createRequest(valid);
 
     const state = await changeRequestStatus(
       initialRequestStatusState,
@@ -48,12 +49,12 @@ describe("changeRequestStatus", () => {
     );
 
     expect(state.error).toBe("Choose a valid status");
-    expect(getRequest(created.id)?.status).toBe("open");
+    expect((await getRequest(created.id))?.status).toBe("open");
     expect(refresh).not.toHaveBeenCalled();
   });
 
   it("rejects a missing status", async () => {
-    const created = createRequest(valid);
+    const created = await createRequest(valid);
 
     const state = await changeRequestStatus(
       initialRequestStatusState,
